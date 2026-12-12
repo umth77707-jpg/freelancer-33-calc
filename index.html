@@ -895,7 +895,7 @@ function annualRefund(grossTotal, expenseRatePct, persons, withholdingTotal) {
     }
     rows.push({
       id: String(Date.now() + Math.random()).replace('.', ''),
-      date: date || todayISO(),
+      date: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : todayISO(),
       client: String(client || '').slice(0, 30),
       gross: w.gross, tax: w.totalTax, net: w.net
     });
