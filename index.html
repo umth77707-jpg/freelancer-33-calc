@@ -1020,9 +1020,14 @@ function annualRefund(grossTotal, expenseRatePct, persons, withholdingTotal) {
       '<p class="say">3.3%로 미리 낸 세금이 실제 세금보다 많으면 5월에 돌려받습니다. 소득이 적을수록, 공제가 많을수록 환급액이 커집니다.</p>';
   }
 
+  function fmtInput(v) {
+    var n = toNum(v);
+    return isPos(n) && Math.floor(n) === n ? n.toLocaleString('ko-KR') : String(v == null ? '' : v);
+  }
+
   function renderAll() {
-    F.amt.value = S.amt;
-    F.net.value = S.net;
+    F.amt.value = S.amt ? fmtInput(S.amt) : '';
+    F.net.value = S.net ? fmtInput(S.net) : '';
     F.amtLbl.textContent = MODE_LABEL[S.mode];
     F.modeHint.textContent = MODE_HINT[S.mode];
     $('#amtHint').textContent = AMT_HINT[S.mode];
