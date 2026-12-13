@@ -8,6 +8,12 @@
 
 ## 기능
 
+| 페이지 | 주소 | 내용 |
+|---|---|---|
+| 3.3% 실수령 | `/` | 프리랜서 3.3%·부가세 청구액·실수령 역산·청구서 기록·5월 환급 추정 |
+| 2027 최저임금 | `/minwage/` | 시급 10,700원(2027), 10,320원(2026) 기준 주휴수당·주급·월급·연봉 환산, 월급의 최저임금 충족 확인 |
+| 퇴직금 | `/severance/` | 입사일·마지막 근무일·최근 3개월 급여(상여·연차수당 3/12 반영)로 법정 퇴직금(세전) |
+
 | 탭 | 내용 |
 |---|---|
 | 세전 → 실수령 | 인적용역 3.3%(소득세 3% + 지방소득세 0.3%) 원천징수 내역과 실수령액. 사업자 부가세 별도·포함 청구액도 계산 |
@@ -48,9 +54,13 @@ python3 -m http.server 8000
 
 ```bash
 node tests/calc.test.mjs
+node tests/minwage.test.mjs
+node tests/severance.test.mjs
 ```
 
-검증 항목: 300만→2,901,000 / 실수령 2,901,000 역산→300만 / 100만→967,000 / 33,333→32,244 / 연 3,000만·64.1%·1인→환급 455,180 / 부가세 별도 100만→110만.
+검증 항목(3.3%): 300만→2,901,000 / 실수령 2,901,000 역산→300만 / 100만→967,000 / 33,333→32,244 / 연 3,000만·64.1%·1인→환급 455,180 / 부가세 별도 100만→110만.
+검증 항목(최저임금): 2027년 주 40시간 → 주휴 85,600원·주급 513,600원·월급 2,236,300원(209시간) / 2026년 2,156,880원 / 15시간 경계 주휴 3시간 / 연장 ×1.5·×1 / 시급 미달·충족 판정.
+검증 항목(퇴직금): 2025-01-01~2025-12-31 월 300만 → 365일·평균임금 97,826원·2,934,782원 / 5년+상여·연차 → 16,567,048원 / 1년 미만 제외 / 3개월 산정기간 경계.
 
 ## 수정 방법
 
@@ -75,7 +85,13 @@ git push origin main
 
 - Google Search Console: 속성 `https://umth77707-jpg.github.io/freelancer-33-calc/` + `sitemap.xml` 제출
 - Bing Webmaster Tools: GSC 가져오기 또는 URL 직접 추가
-- IndexNow: `https://api.indexnow.org/indexnow` 에 host/key/url 전송
+- 소유확인 파일: `googlea357d43407d2019e.html`(GSC), `BingSiteAuth.xml`(Bing) — 지우지 마세요.
+- IndexNow 키 파일: `34b275c51cd447b184ed19ad05d8f4f8.txt` (공개 키, 비밀값 아님). 새 페이지를 알릴 때:
+
+```bash
+curl -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json' \
+  -d '{"host":"umth77707-jpg.github.io","key":"34b275c51cd447b184ed19ad05d8f4f8","keyLocation":"https://umth77707-jpg.github.io/freelancer-33-calc/34b275c51cd447b184ed19ad05d8f4f8.txt","urlList":["https://umth77707-jpg.github.io/freelancer-33-calc/","https://umth77707-jpg.github.io/freelancer-33-calc/minwage/","https://umth77707-jpg.github.io/freelancer-33-calc/severance/"]}'
+```
 
 ## 면책
 
